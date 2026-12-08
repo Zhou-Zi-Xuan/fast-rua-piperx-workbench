@@ -1,0 +1,21 @@
+{
+  "serial": "141722071930",
+  "camera": "RealSense D435I",
+  "width": 640,
+  "height": 480,
+  "fps": 15,
+  "fx": 606.8858032,
+  "fy": 606.0314941,
+  "cx": 320.140686,
+  "cy": 242.4496918,
+  "distortion_model": "Inverse Brown Conrady",
+  "coefficients": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "usb_serial": "143523061715",
+  "source": "RealSense SDK active RGB stream factory intrinsics"
+}

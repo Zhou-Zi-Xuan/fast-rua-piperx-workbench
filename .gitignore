@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.bak*
+*~
+*.log
+.env
+.env.*
+*.pem
+*.key
+.venv/
+build/
+common/ros2_ws/install/
+projects/fast_rua_piperx/real/rgbd_stream
+projects/fast_rua_piperx/real/session.lock
+projects/fast_rua_piperx/runs/*
+!projects/fast_rua_piperx/runs/.gitkeep
