@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fast-RUA / PiperX · 实机控制台</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script></head>
+<body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌁</span><b>Fast-RUA</b><i>/</i>PiperX</div><div class="statusbar"><span id="h200">H200 · 检测中</span><span id="cameras">相机 · 检测中</span><span id="robot">机器人 · 检测中</span></div></header>
+<main>
+<div class="heading"><div><h1>实机控制台</h1><p class="machine">PiperX 六轴单臂 <span>/</span> Fast-RUA-27B-Real</p></div><button id="history">实验记录 ↗</button></div>
+<section class="task card"><div class="sectionhead"><label for="task">任务指令</label><button id="current" hidden>查看当前运行</button><span class="tag" id="mode">空闲</span></div>
+<textarea id="task" rows="1" maxlength="4000">把蓝色物块放进绿色盒子里</textarea>
+<div class="actions"><button id="preview" class="accent">规划预检</button><button id="execute" class="dark">实机执行</button><button id="stop" class="stop" disabled>■ 停止本次运行</button><button id="home" class="right">回 home</button></div></section>
+<div id="notice" role="status" hidden></div>
+<div class="workspace">
+<section class="card panel"><div class="sectionhead"><h2>双视角</h2><div class="switch"><button id="liveTab" aria-pressed="true">实时画面</button><button id="inputTab" aria-pressed="false">模型输入</button></div></div>
+<div id="inputControls" hidden><label>观测 <select id="observation"></select></label><label><input id="original" type="checkbox"> 查看原图</label><label><input id="marks" type="checkbox"> 原图标点</label></div>
+<div id="views"></div></section>
+<section class="card panel"><div class="sectionhead"><h2>模型与执行反馈</h2><span id="recordStatus" class="tag">等待任务</span></div>
+<div id="idle"><h3>等待任务启动</h3><p>开始预检或实机执行后，这里将按轮次显示 H200 返回和动作反馈。</p><h4>最近实验</h4><div id="recent"></div></div>
+<div id="record" hidden><div id="runInfo"></div><div class="toolbar"><label>轮次 <select id="turn"></select></label><label><input type="checkbox" id="follow" checked> 自动滚动</label><button id="copy">复制输出</button></div>
+<div id="timeline" tabindex="0" aria-label="本轮模型和执行输出"></div>
+<details id="raw"><summary>原始数据</summary><label>文件 <select id="rawKind"><option value="response">模型回复</option><option value="request">模型请求</option><option value="events">事件日志</option><option value="result">最终结果</option></select></label><pre id="rawBody"></pre></details>
+<details id="terminal"><summary>运行终端</summary><pre id="console"></pre></details>
+<form id="review"><h3>人工评价</h3><label>任务结果 <select id="verdict"><option value="unrated">待评价</option><option value="success">成功</option><option value="failure">失败</option></select></label><label for="notes">现场备注</label><textarea id="notes" rows="2" maxlength="4000"></textarea><button>保存评价</button><span id="saved" role="status"></span></form></div>
+</section></div></main>
+<dialog id="archive"><div class="sectionhead"><h2>实验记录</h2><button class="close">关闭</button></div><div id="archiveList"></div></dialog>
+<dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><label><input type="checkbox" id="onsite" required> <span id="onsiteLabel"></span></label><div class="actions"><button type="button" class="close">取消</button><button class="dark" value="go">确认启动</button></div></form></dialog>
+</body></html>
